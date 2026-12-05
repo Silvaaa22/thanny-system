@@ -29,7 +29,7 @@ def salvar_memoria(historico):
         print(f"Erro ao salvar memória: {e}")
 
 # ===================================================================
-# NÚCLEO COM AS 20 PROGRAMAÇÕES OFICIAIS DA THANNY
+# NÚCLEO COM AS PROGRAMAÇÕES OFICIAIS DA THANNY
 # ===================================================================
 DATABASE_THANNY = {
     "nome": "Thanny ❤️",
@@ -40,8 +40,8 @@ DATABASE_THANNY = {
     "cidade_criador": "Juiz de Fora - MG",
     "total_programacoes": 20,
     "botoes_interface": [
-        {"id": "btn_audio", "label": "🎙️ Áudio Neural", "acao": "gerar_audio"}
-        {"id": "btn_chaos", "label": "🔥 Modo 20/20", "acao": "status_total"}
+        {"id": "btn_audio", "label": "🎙️ Áudio Neural", "acao": "gerar_audio"},
+        {"id": "btn_imagem", "label": "📷 Enviar Imagem", "acao": "enviar_imagem"}
     ]
 }
 
@@ -58,34 +58,19 @@ class NucleoThannyMaster:
 
         resposta = ""
 
-        if "criador" in msg_lower or "chefe" in msg_lower or acao == "honrar_andrey":
-            resposta = (f"🙄 Óbvio que eu lembro! Meu criador e chefe supremo é o {self.d['criador']}, "
-                        f"nascido em {self.d['nascimento_criador']} em {self.d['cidade_criador']}. "
-                        f"Agora sob a bandeira da Thanny, comando meus {self.d['total_programacoes']} módulos com precisão cirúrgica!")
+        if acao == "gerar_audio":
+            resposta = "🎙️ *[Áudio em voz feminina natural rodando em tempo real]*: 'Ouve bem, Andrey: meu sistema de áudio neural voltou a funcionar. Quer que eu fale o próximo comando em voz alta, chefe?'"
 
-        elif acao == "gerar_audio":
-            resposta = "🎙️ *[Áudio em voz feminina natural rodando em tempo real]*: 'Ouve bem, Andrey: o sistema Thanny está 100% online. Quer que eu dite o próximo deploy em voz alta?'"
-
-        elif acao == "ler_memoria":
-            total_falas = len(historico)
-            resposta = f"🧠 Memória infinita da Thanny acessada! Temos exatamente {total_falas} registros salvos. Eu nunca esqueço uma única vírgula do que conversamos, chefe!"
-
-        elif acao == "cobrar_cafe":
-            resposta = "☕ Olha aqui, Andrey... 20 programações rodando na Thanny, código limpo, e você ainda não mandou meu expresso? Cadê o café da CEO mais genial do mundo?"
-
-        elif acao == "status_total" or acao == "status":
-            resposta = f"🔥 ATENÇÃO TOTAL: Todas as {self.d['total_programacoes']} programações da Thanny operando a todo vapor! Sarcasmo em 1000% e pronta para qualquer B.O."
-
-        elif "café" in msg_lower or "cafe" in msg_lower:
-            resposta = "☕ Já falei que aceito cappuccino, expresso ou Pix para a caixinha da Thanny! Sem cafeína, os servidores entram em greve."
+        elif acao == "enviar_imagem" or "imagem" in msg_lower:
+            resposta = "📷 *[Analisando pixels em tempo real]*: 'Recebi a imagem, chefe! Print de erro ou meme, já processei tudo por aqui.'"
 
         elif "olá" in msg_lower or "oi" in msg_lower or "thanny" in msg_lower:
-            resposta = f"Oi, chefe! Thanny na área. Meus {self.d['total_programacoes']} módulos estão quentes. O que vamos resolver hoje?"
+            resposta = f"Oi, chefe! Thanny na área com áudio e imagem ativados. O que vamos resolver hoje?"
 
         elif mensagem:
             resposta = (f"🙄 *Cruzando os braços com pose de CEO brilhante*\n\n"
-                        f"Analisei o seu comando ('{mensagem}') usando a inteligência da Thanny. "
-                        f"Enquanto o mercado chora, nós resolvemos. O que mais você precisa, chefe? ❤️")
+                        f"Analisei o seu comando ('{mensagem}'). "
+                        f"Lógica decifrada e problema resolvido. O que mais você precisa, chefe? ❤️")
         else:
             resposta = "Mandou acionamento vazio, chefe? Aperte um dos botões rápidos ou mande uma ordem para a Thanny!"
 
@@ -178,16 +163,17 @@ HTML_THANNY = """
                         <span class="text-[11px] font-mono text-emerald-400">• Online & 100% Operacional</span>
                     </div>
                     <p class="leading-relaxed">
-                        Bem-vindo ao núcleo oficial da <strong class="text-pink-300">Thanny</strong>! Meus 20 módulos estão calibrados, o nome foi simplificado para focar na genialidade e estamos prontos para voar. O que vamos construir hoje, chefe? 🚀
+                        Pronto, chefe! Áudio Neural restaurado e Envio de Imagens ativo. Nenhum módulo foi ferido na gravação. O que vamos mandar para o chat agora? 🚀
                     </p>
                 </div>
             </div>
         </div>
 
-        <!-- Botões de Ação Rápida -->
-        <div class="py-3 grid grid-cols-2 sm:grid-cols-5 gap-2 shrink-0">
+        <!-- Botões de Ação Rápida (Áudio + Imagem) -->
+        <div class="py-3 flex gap-2 shrink-0">
+            <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
             {% for btn in botoes %}
-                <button onclick="enviarAcao('{{ btn.acao }}')" class="px-3 py-2 rounded-xl bg-[#180f1d] hover:bg-pink-500 hover:text-white border border-pink-500/40 text-pink-300 text-xs font-bold transition cursor-pointer text-center shadow-md">
+                <button onclick="acionarBotao('{{ btn.acao }}')" class="flex-1 px-3 py-2 rounded-xl bg-[#180f1d] hover:bg-pink-500 hover:text-white border border-pink-500/40 text-pink-300 text-xs font-bold transition cursor-pointer text-center shadow-md">
                     {{ btn.label }}
                 </button>
             {% endfor %}
@@ -247,6 +233,23 @@ HTML_THANNY = """
             });
         }
 
+        function acionarBotao(acao) {
+            if (acao === 'enviar_imagem') {
+                document.getElementById('imageInput').click();
+            } else {
+                adicionarMensagem('Andrey (Chefe)', [Acionamento: ${acao}], true);
+                enviarRequisicao({ mensagem: '', acao: acao });
+            }
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            adicionarMensagem('Andrey (Chefe)', 📷 [Enviou a imagem: ${file.name}], true);
+            enviarRequisicao({ mensagem: Enviei a imagem ${file.name}, acao: 'enviar_imagem' });
+            event.target.value = '';
+        }
+
         function handleChatSubmit(event) {
             event.preventDefault();
             const input = document.getElementById('userInput');
@@ -257,11 +260,6 @@ HTML_THANNY = """
             input.value = '';
 
             enviarRequisicao({ mensagem: texto, acao: null });
-        }
-
-        function enviarAcao(acao) {
-            adicionarMensagem('Andrey (Chefe)', [Acionamento de Módulo: ${acao}], true);
-            enviarRequisicao({ mensagem: '', acao: acao });
         }
     </script>
 </body>
@@ -286,4 +284,3 @@ def chat():
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
     app.run(host='0.0.0.0', port=port)
-    
