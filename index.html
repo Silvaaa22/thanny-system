@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Thanny — Inteligência & Soluções ⚡</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    colors: { 
+                        void: '#050508', 
+                        obsidian: '#0b0c10', 
+                        goldbrand: '#f59e0b', 
+                        purplebrand: '#8b5cf6', 
+                        cyanbrand: '#06b6d4',
+                        greenbrand: '#10b981'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #050508; }
+        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+        .gold-glow { text-shadow: 0 0 15px rgba(245, 158, 11, 0.4); }
+        .pulse-dot { animation: pulseRing 2s infinite; }
+        @keyframes pulseRing {
+            0%, 100% { transform: scale(0.95); opacity: 0.95; }
+            50% { transform: scale(1.2); opacity: 0.45; }
+        }
+    </style>
+</head>
+<body class="bg-void text-zinc-100 h-screen overflow-hidden flex flex-col font-sans antialiased selection:bg-cyan-500 selection:text-black">
+
+    <!-- BARRA SUPERIOR DE TELEMETRIA PRIVADA -->
+    <div class="bg-[#0c0d12] border-b border-purple-500/20 text-zinc-300 text-xs py-1.5 px-4 shrink-0">
+        <div class="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between font-mono gap-2">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-greenbrand pulse-dot"></span>
+                <span class="text-greenbrand font-bold">SISTEMA OPERACIONAL: ONLINE</span>
+            </div>
+            <div id="telemetria" class="flex items-center gap-4 text-cyanbrand">
+                <span>📅 <span id="dataHora">Carregando...</span></span>
+                <span>🌡️ <span>Juiz de Fora: 24°C (Estável)</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO COM ABAS DE NAVEGAÇÃO -->
+    <header class="bg-gradient-to-r from-obsidian via-[#130b24] to-obsidian border-b border-goldbrand/30 py-3 px-6 shrink-0">
+        <div class="max-w-[1400px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <h1 class="text-xl sm:text-2xl font-black tracking-tight text-goldbrand gold-glow">
+                    ⚡ Thanny Core ⚡
+                </h1>
+                <span class="px-2.5 py-0.5 text-[11px] font-extrabold uppercase bg-cyanbrand/10 text-cyanbrand border border-cyanbrand/30 rounded-full">
+                    Humana & Resolutiva
+                </span>
+            </div>
+            
+            <nav class="flex flex-wrap items-center gap-2 font-medium text-xs">
+                <button onclick="mudarAba('chat')" id="tab-chat" class="px-3 py-2 rounded-xl bg-purplebrand text-white shadow-lg shadow-purplebrand/30 transition cursor-pointer">💬 Chat Geral</button>
+                <button onclick="mudarAba('estrategia')" id="tab-estrategia" class="px-3 py-2 rounded-xl bg-obsidian hover:bg-purplebrand/20 text-zinc-300 border border-purplebrand/30 transition cursor-pointer">📈 Estratégias</button>
+                <button onclick="mudarAba('notas')" id="tab-notas" class="px-3 py-2 rounded-xl bg-obsidian hover:bg-purplebrand/20 text-zinc-300 border border-purplebrand/30 transition cursor-pointer">📝 Solucionador de Notas</button>
+                <button onclick="mudarAba('config')" id="tab-config" class="px-3 py-2 rounded-xl bg-obsidian hover:bg-cyanbrand/20 text-cyanbrand border border-cyanbrand/30 transition cursor-pointer">🔑 Gemini API</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL (ABAS) -->
+    <main class="flex-1 flex flex-col max-w-5xl w-full mx-auto p-4 sm:p-6 overflow-hidden">
+        
+        <!-- ABA 1: CHAT GERAL -->
+        <div id="content-chat" class="flex-1 flex flex-col overflow-hidden space-y-4">
+            <div id="chatBox" class="flex-1 bg-obsidian border border-purplebrand/30 rounded-2xl p-4 sm:p-6 overflow-y-auto space-y-4 shadow-2xl">
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purplebrand to-cyanbrand flex items-center justify-center text-white font-black shrink-0 shadow-lg">⚡</div>
+                    <div class="bg-[#121019] border border-purplebrand/30 rounded-2xl rounded-tl-none p-4 text-sm sm:text-base text-zinc-100 max-w-3xl shadow-md">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="font-bold text-cyanbrand text-xs uppercase tracking-wider">Thanny</span>
+                            <span class="text-[11px] font-mono text-greenbrand">• Pronta para resolver</span>
+                        </div>
+                        <p class="leading-relaxed">
+                            Oi! Estou por aqui. Sem robôtica e sem enrolação, pode mandar sua dúvida, código ou B.O. empresarial que a gente resolve agora. O que manda?
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="py-2 flex flex-wrap gap-2 shrink-0">
+                <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                <button onclick="acionarBotao('gerar_audio')" class="px-3 py-2 rounded-xl bg-obsidian hover:bg-purplebrand hover:text-white border border-purplebrand/40 text-purple-300 text-xs font-bold transition cursor-pointer shadow-md">
+                    🎙️ Áudio Neural
+                </button>
+                <button onclick="document.getElementById('imageInput').click()" class="px-3 py-2 rounded-xl bg-obsidian hover:bg-cyanbrand hover:text-black border border-cyanbrand/40 text-cyanbrand text-xs font-bold transition cursor-pointer shadow-md">
+                    📷 Enviar Imagem
+                </button>
+            </div>
+
+            <div class="pt-1 shrink-0">
+                <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-3">
+                    <input id="userInput" type="text" autocomplete="off" placeholder="Converse com a Thanny..." class="flex-1 bg-zinc-900 border border-purplebrand/40 focus:border-cyanbrand focus:outline-none rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 shadow-inner">
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-purplebrand to-cyanbrand hover:opacity-90 text-white font-bold text-sm shadow-lg shadow-purplebrand/30 transition active:scale-95 cursor-pointer">
+                        Enviar ⚡
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ABA 2: GERADOR DE ESTRATÉGIAS -->
+        <div id="content-estrategia" class="flex-1 flex flex-col overflow-hidden space-y-4 hidden">
+            <div class="bg-obsidian border border-goldbrand/30 rounded-2xl p-6 shadow-2xl flex-1 overflow-y-auto">
+                <h2 class="text-lg font-bold text-goldbrand mb-3">📈 Gerador de Estratégias Corporativas</h2>
+                <p class="text-sm text-zinc-400 mb-4">Insira o objetivo ou problema de negócio para estruturarmos uma estratégia cirúrgica.</p>
+                <textarea id="inputEstrategia" rows="4" placeholder="Ex: Como escalar um SaaS..." class="w-full bg-zinc-900 border border-goldbrand/40 focus:border-goldbrand focus:outline-none rounded-xl p-4 text-sm text-white placeholder-zinc-500 mb-3"></textarea>
+                <button onclick="executarAbaEstrategia()" class="px-6 py-3 rounded-xl bg-goldbrand hover:bg-amber-600 text-black font-extrabold text-sm shadow-lg shadow-goldbrand/30 transition cursor-pointer">
+                    Gerar Estratégia 🚀
+                </button>
+                <div id="resultadoEstrategia" class="mt-6 p-4 bg-[#121019] border border-goldbrand/30 rounded-xl text-sm text-zinc-200 whitespace-pre-line hidden"></div>
+            </div>
+        </div>
+
+        <!-- ABA 3: SOLUCIONADOR DE NOTAS -->
+        <div id="content-notas" class="flex-1 flex flex-col overflow-hidden space-y-4 hidden">
+            <div class="bg-obsidian border border-greenbrand/30 rounded-2xl p-6 shadow-2xl flex-1 overflow-y-auto">
+                <h2 class="text-lg font-bold text-greenbrand mb-3">📝 Solucionador & Auditor de Notas</h2>
+                <p class="text-sm text-zinc-400 mb-4">Cole o texto, rascunho de nota fiscal, código ou cálculo que você precisa auditar ou corrigir.</p>
+                <textarea id="inputNotas" rows="4" placeholder="Cole aqui o conteúdo..." class="w-full bg-zinc-900 border border-greenbrand/40 focus:border-greenbrand focus:outline-none rounded-xl p-4 text-sm text-white placeholder-zinc-500 mb-3"></textarea>
+                <button onclick="executarAbaNotas()" class="px-6 py-3 rounded-xl bg-greenbrand hover:bg-emerald-600 text-black font-extrabold text-sm shadow-lg shadow-greenbrand/30 transition cursor-pointer">
+                    Solucionar Nota / Texto 🔍
+                </button>
+                <div id="resultadoNotas" class="mt-6 p-4 bg-[#121019] border border-greenbrand/30 rounded-xl text-sm text-zinc-200 whitespace-pre-line hidden"></div>
+            </div>
+        </div>
+
+        <!-- ABA 4: CONFIGURAÇÃO GEMINI API -->
+        <div id="content-config" class="flex-1 flex flex-col overflow-hidden space-y-4 hidden">
+            <div class="bg-obsidian border border-cyanbrand/30 rounded-2xl p-6 shadow-2xl flex-1 overflow-y-auto">
+                <h2 class="text-lg font-bold text-cyanbrand mb-3">🔑 Configuração da Gemini API Key</h2>
+                <p class="text-sm text-zinc-400 mb-4">Insira sua chave da API do Google Gemini para ativar o raciocínio em tempo real da Thanny.</p>
+                <input id="inputApiKey" type="password" placeholder="Cole sua AIzaSy... aqui" class="w-full bg-zinc-900 border border-cyanbrand/40 focus:border-cyanbrand focus:outline-none rounded-xl p-4 text-sm text-white placeholder-zinc-500 mb-3 font-mono">
+                <button onclick="salvarApiKey()" class="px-6 py-3 rounded-xl bg-cyanbrand hover:bg-cyan-500 text-black font-extrabold text-sm shadow-lg shadow-cyanbrand/30 transition cursor-pointer">
+                    Salvar Chave API 💾
+                </button>
+                <div id="statusConfig" class="mt-4 text-xs font-mono text-greenbrand"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function atualizarRelogio() {
+            const agora = new Date();
+            const opciones = { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            document.getElementById('dataHora').innerText = agora.toLocaleDateString('pt-BR', opciones);
+        }
+        setInterval(atualizarRelogio, 1000);
+        atualizarRelogio();
+
+        function mudarAba(aba) {
+            ['chat', 'estrategia', 'notas', 'config'].forEach(a => {
+                document.getElementById(content-${a}).classList.add('hidden');
+                document.getElementById(tab-${a}).className = "px-3 py-2 rounded-xl bg-obsidian hover:bg-purplebrand/20 text-zinc-300 border border-purplebrand/30 transition cursor-pointer";
+            });
+            document.getElementById(content-${aba}).classList.remove('hidden');
+            document.getElementById(tab-${aba}).className = "px-3 py-2 rounded-xl bg-purplebrand text-white shadow-lg shadow-purplebrand/30 transition cursor-pointer";
+        }
+
+        function adicionarMensagem(remetente, texto, ehUsuario = false) {
+            const box = document.getElementById('chatBox');
+            const div = document.createElement('div');
+            div.className = flex items-start gap-3 ${ehUsuario ? 'flex-row-reverse' : ''};
+                         
+            const avatarBg = ehUsuario ? 'bg-cyanbrand' : 'bg-gradient-to-br from-purplebrand to-cyanbrand';
+            const avatarChar = ehUsuario ? '👑' : '⚡';
+            const bubbleBg = ehUsuario ? 'bg-[#181525] border-cyanbrand/40' : 'bg-[#121019] border-purplebrand/40';
+            const nomeCor = ehUsuario ? 'text-cyanbrand' : 'text-purple-300';
+
+            div.innerHTML = 
+                <div class="w-9 h-9 rounded-xl ${avatarBg} flex items-center justify-center text-white font-black shrink-0 shadow-lg">${avatarChar}</div>
+                <div class="${bubbleBg} border rounded-2xl ${ehUsuario ? 'rounded-tr-none' : 'rounded-tl-none'} p-4 text-sm sm:text-base text-zinc-100 max-w-3xl shadow-md">
+                    <div class="flex items-center gap-2 mb-1.5 ${ehUsuario ? 'justify-end' : ''}">
+                        <span class="font-bold ${nomeCor} text-xs uppercase tracking-wider">${remetente}</span>
+                    </div>
+                    <p class="leading-relaxed whitespace-pre-line">${texto}</p>
+                </div>
+            ;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function enviarRequisicao(payload, callback) {
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (callback) callback(data.resposta);
+                else if (data.resposta) adicionarMensagem('Thanny', data.resposta, false);
+            })
+            .catch(err => {
+                console.error("Erro na requisição:", err);
+                adicionarMensagem('Sistema', 'Erro de comunicação com o núcleo.', false);
+            });
+        }
+
+        function handleChatSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('userInput');
+            const texto = input.value.trim();
+            if (!texto) return;
+
+            adicionarMensagem('Chefe', texto, true);
+            input.value = '';
+            enviarRequisicao({ mensagem: texto, acao: null });
+        }
+
+        function acionarBotao(acao) {
+            adicionarMensagem('Chefe', [Acionamento: ${acao}], true);
+            enviarRequisicao({ mensagem: '', acao: acao });
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            adicionarMensagem('Chefe', 📷 [Enviou a imagem: ${file.name}], true);
+            enviarRequisicao({ mensagem: Analise esta imagem enviada: ${file.name}, acao: 'enviar_imagem' });
+            event.target.value = '';
+        }
+
+        function executarAbaEstrategia() {
+            const txt = document.getElementById('inputEstrategia').value.trim();
+            if (!txt) return;
+            const resBox = document.getElementById('resultadoEstrategia');
+            resBox.classList.remove('hidden');
+            resBox.innerText = "Pensando na estratégia...";
+            
+            enviarRequisicao({ mensagem: Gere uma estratégia corporativa detalhada para: ${txt}, acao: 'estrategia' }, (resp) => {
+                resBox.innerText = resp;
+            });
+        }
+
+        function executarAbaNotas() {
+            const txt = document.getElementById('inputNotas').value.trim();
+            if (!txt) return;
+            const resBox = document.getElementById('resultadoNotas');
+            resBox.classList.remove('hidden');
+            resBox.innerText = "Auditando e resolvendo...";
+            
+            enviarRequisicao({ mensagem: Solucione ou audite esta nota/cálculo: ${txt}, acao: 'notas' }, (resp) => {
+                resBox.innerText = resp;
+            });
+        }
+
+        function salvarApiKey() {
+            const key = document.getElementById('inputApiKey').value.trim();
+            fetch('/api/config', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ gemini_api_key: key })
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('statusConfig').innerText = "✅ Chave salva e integrada com sucesso!";
+            });
+        }
+    </script>
+</body>
+</html>
