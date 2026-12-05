@@ -1,1 +1,0 @@
-# thanny-system
