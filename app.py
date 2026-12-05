@@ -137,7 +137,6 @@ def chat():
     except Exception as e:
         return jsonify({"resposta": f"⚠️ Erro crítico: {str(e)}"}), 500
 
-@app.route('/api/config', methodsписать methods=['POST'])  # type: ignore
 @app.route('/api/config', methods=['POST'])
 def config():
     try:
