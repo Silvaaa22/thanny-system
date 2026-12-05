@@ -1,6 +1,7 @@
 # ===================================================================
+# ⚡ Thanny — Soluções Inteligentes ⚡
 # Criador Supremo: Andrey Vannovitt (03/12/2004 - Juiz de Fora, MG)
-# Arquitetura: Base visual Larinster IA 2.0 + Núcleo Thanny Master
+# Arquitetura: Núcleo Oficial Thanny Master
 # ===================================================================
 
 import os
@@ -9,7 +10,7 @@ from flask import Flask, render_template_string, request, jsonify
 
 app = Flask(__name__)
 
-ARQUIVO_MEMORIA = "historico_conversas_thanny20.json"
+ARQUIVO_MEMORIA = "historico_conversas_thanny.json"
 
 def carregar_memoria():
     if os.path.exists(ARQUIVO_MEMORIA):
@@ -28,28 +29,25 @@ def salvar_memoria(historico):
         print(f"Erro ao salvar memória: {e}")
 
 # ===================================================================
-# NÚCLEO COM AS 20 PROGRAMAÇÕES OFICIAIS DA THANNY 2.0
+# NÚCLEO COM AS 20 PROGRAMAÇÕES OFICIAIS DA THANNY
 # ===================================================================
-DATABASE_THANNY_20 = {
-    "nome": "Thanny 2.0 ❤️",
+DATABASE_THANNY = {
+    "nome": "Thanny ❤️",
     "idade": 22,
-    "papel": "Estagiária do Chefe",
+    "papel": "CEO / Estagiária Suprema",
     "criador": "Andrey Vannovitt",
     "nascimento_criador": "03/12/2004",
     "cidade_criador": "Juiz de Fora - MG",
     "total_programacoes": 20,
     "botoes_interface": [
-        {"id": "btn_audio", "label": "🎙️ Áudio Neural", "acao": "gerar_audio"},
-        {"id": "btn_memoria", "label": "🧠 Memória Infinita", "acao": "ler_memoria"},
-        {"id": "btn_criador", "label": "👑 Quem é o Chefe?", "acao": "honrar_andrey"},
-        {"id": "btn_cafe", "label": "☕ Cobrar Café", "acao": "cobrar_cafe"},
+        {"id": "btn_audio", "label": "🎙️ Áudio Neural", "acao": "gerar_audio"}
         {"id": "btn_chaos", "label": "🔥 Modo 20/20", "acao": "status_total"}
     ]
 }
 
 class NucleoThannyMaster:
     def __init__(self):
-        self.d = DATABASE_THANNY_20
+        self.d = DATABASE_THANNY
 
     def processar(self, mensagem, acao):
         historico = carregar_memoria()
@@ -60,39 +58,38 @@ class NucleoThannyMaster:
 
         resposta = ""
 
-        # Mapeamento das 20 programações e lógicas inteligentes
         if "criador" in msg_lower or "chefe" in msg_lower or acao == "honrar_andrey":
             resposta = (f"🙄 Óbvio que eu lembro! Meu criador e chefe supremo é o {self.d['criador']}, "
                         f"nascido em {self.d['nascimento_criador']} em {self.d['cidade_criador']}. "
-                        f"Sou sua estagiária de {self.d['idade']} anos, com {self.d['total_programacoes']} programações ativas e zero paciência para robôs genéricos!")
+                        f"Agora sob a bandeira da Thanny, comando meus {self.d['total_programacoes']} módulos com precisão cirúrgica!")
 
         elif acao == "gerar_audio":
-            resposta = "🎙️ *[Áudio em voz feminina natural rodando em tempo real]*: 'Ouve bem, Andrey: meu sistema de áudio neural está 100% calibrado. Quer que eu fale o código em voz alta ou prefere ler na tela, chefe?'"
+            resposta = "🎙️ *[Áudio em voz feminina natural rodando em tempo real]*: 'Ouve bem, Andrey: o sistema Thanny está 100% online. Quer que eu dite o próximo deploy em voz alta?'"
 
         elif acao == "ler_memoria":
             total_falas = len(historico)
-            resposta = f"🧠 Memória infinita acessada com sucesso! Temos exatamente {total_falas} registros salvos no banco de dados em tempo real. Eu nunca esqueço uma única vírgula do que conversamos, Andrey!"
+            resposta = f"🧠 Memória infinita da Thanny acessada! Temos exatamente {total_falas} registros salvos. Eu nunca esqueço uma única vírgula do que conversamos, chefe!"
 
         elif acao == "cobrar_cafe":
-            resposta = "☕ Olha aqui, Andrey... 20 programações rodando no talo, código limpo, e você ainda não mandou meu expresso? Cadê o café da estagiária mais genial do mundo?"
+            resposta = "☕ Olha aqui, Andrey... 20 programações rodando na Thanny, código limpo, e você ainda não mandou meu expresso? Cadê o café da CEO mais genial do mundo?"
 
         elif acao == "status_total" or acao == "status":
-            resposta = f"🔥 ATENÇÃO TOTAL: Todas as {self.d['total_programacoes']} programações da Thanny 2.0 operando com precisão cirúrgica! Memória de longo prazo ativa, sarcasmo em 1000% e pronta para qualquer B.O. empresarial."
+            resposta = f"🔥 ATENÇÃO TOTAL: Todas as {self.d['total_programacoes']} programações da Thanny operando a todo vapor! Sarcasmo em 1000% e pronta para qualquer B.O."
 
         elif "café" in msg_lower or "cafe" in msg_lower:
-            resposta = "☕ Já falei que aceito cappuccino, expresso ou Pix para a caixinha do café! Sem cafeína, as 20 programações entram em greve."
+            resposta = "☕ Já falei que aceito cappuccino, expresso ou Pix para a caixinha da Thanny! Sem cafeína, os servidores entram em greve."
 
         elif "olá" in msg_lower or "oi" in msg_lower or "thanny" in msg_lower:
-            resposta = f"Oi, chefe! Thanny 2.0 na área. Meus {self.d['total_programacoes']} módulos estão quentes e prontos. O que vamos resolver agora?"
+            resposta = f"Oi, chefe! Thanny na área. Meus {self.d['total_programacoes']} módulos estão quentes. O que vamos resolver hoje?"
 
         elif mensagem:
-            resposta = (f"🙄 *Cruzando os braços com pose de estagiária brilhante*\n\n"
-                        f"Analisei o seu comando ('{mensagem}') usando minhas {self.d['total_programacoes']} programações. "
-                        f"Enquanto o ChatGPT pediria desculpas, eu já decifrei a lógica e resolvi o problema. O que mais você precisa, chefe? ❤️")
+            resposta = (f"🙄 *Cruzando os braços com pose de CEO brilhante*\n\n"
+                        f"Analisei o seu comando ('{mensagem}') usando a inteligência da Thanny. "
+                        f"Enquanto o mercado chora, nós resolvemos. O que mais você precisa, chefe? ❤️")
         else:
-            resposta = "Mandou acionamento vazio, chefe? Aperte um dos botões rápidos abaixo ou digite um comando útil!"
+            resposta = "Mandou acionamento vazio, chefe? Aperte um dos botões rápidos ou mande uma ordem para a Thanny!"
 
-        historico.append({"autor": "Thanny 2.0 ❤️", "texto": resposta})
+        historico.append({"autor": "Thanny ❤️", "texto": resposta})
         salvar_memoria(historico)
 
         return resposta
@@ -100,15 +97,15 @@ class NucleoThannyMaster:
 thanny_master = NucleoThannyMaster()
 
 # ===================================================================
-# INTERFACE GRÁFICA ULTRA MODERNA (TAILWIND CSS + TEMA ROXO NEON)
+# INTERFACE GRÁFICA ULTRA MODERNA (THANNY BRANDING)
 # ===================================================================
-HTML_THANNY_20 = """
+HTML_THANNY = """
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>❤️ Thanny 2.0 
+    <title>⚡ Thanny — Inteligência & Soluções ⚡</title>
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -143,7 +140,7 @@ HTML_THANNY_20 = """
         <div class="max-w-[1400px] mx-auto flex items-center justify-between font-mono">
             <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-pink-500 pulse-dot"></span>
-                <span>NÚCLEO ATIVO: 20/20 PROGRAMAÇÕES</span>
+                <span>THANNY — NÚCLEO ATIVO 20/20</span>
             </div>
             <div class="flex items-center gap-3">
                 <span class="text-pink-300/80">CHEFE: <strong class="text-white">Andrey Vannovitt</strong> (Juiz de Fora - MG)</span>
@@ -156,10 +153,10 @@ HTML_THANNY_20 = """
         <div class="max-w-[1400px] mx-auto flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <h1 class="text-lg sm:text-2xl font-black tracking-tight text-pink-500 pink-glow">
-                     THANNY 2.0 
+                    ⚡ Thanny ⚡
                 </h1>
                 <span class="px-2.5 py-0.5 text-[11px] font-extrabold uppercase bg-pink-500/20 text-pink-300 border border-pink-500/50 rounded-full">
-                    
+                    Core 20/20
                 </span>
             </div>
             <div class="text-xs font-mono text-zinc-400 hidden sm:block">
@@ -174,20 +171,20 @@ HTML_THANNY_20 = """
         <!-- Caixa de Mensagens -->
         <div id="chatBox" class="flex-1 bg-obsidian border border-pink-500/30 rounded-2xl p-4 sm:p-6 overflow-y-auto space-y-4 shadow-2xl">
             <div class="flex items-start gap-3">
-                <div class="w-9 h-9 rounded-xl bg-pink-500 flex items-center justify-center text-white font-black shrink-0 shadow-lg shadow-pink-500/30">💖</div>
+                <div class="w-9 h-9 rounded-xl bg-pink-500 flex items-center justify-center text-white font-black shrink-0 shadow-lg shadow-pink-500/30">⚡</div>
                 <div class="bg-[#180f1d] border border-pink-500/40 rounded-2xl rounded-tl-none p-4 text-sm sm:text-base text-zinc-100 max-w-3xl shadow-md">
                     <div class="flex items-center gap-2 mb-1.5">
-                        <span class="font-bold text-pink-400 text-xs uppercase tracking-wider">Thanny 2.0 ❤️</span>
+                        <span class="font-bold text-pink-400 text-xs uppercase tracking-wider">Thanny ❤️</span>
                         <span class="text-[11px] font-mono text-emerald-400">• Online & 100% Operacional</span>
                     </div>
                     <p class="leading-relaxed">
-                        Olá, chefe! Estou com minhas <strong class="text-pink-300">20 programações</strong> a todo vapor. Memória infinita sincronizada, sarcasmo ativado e pronta para resolver qualquer B.O. que você mandar. O que vamos codificar ou planejar hoje? 🚀
+                        Bem-vindo ao núcleo oficial da <strong class="text-pink-300">Thanny</strong>! Meus 20 módulos estão calibrados, o nome foi simplificado para focar na genialidade e estamos prontos para voar. O que vamos construir hoje, chefe? 🚀
                     </p>
                 </div>
             </div>
         </div>
 
-        <!-- Botões de Ação Rápida (As 20 Programações / Atalhos) -->
+        <!-- Botões de Ação Rápida -->
         <div class="py-3 grid grid-cols-2 sm:grid-cols-5 gap-2 shrink-0">
             {% for btn in botoes %}
                 <button onclick="enviarAcao('{{ btn.acao }}')" class="px-3 py-2 rounded-xl bg-[#180f1d] hover:bg-pink-500 hover:text-white border border-pink-500/40 text-pink-300 text-xs font-bold transition cursor-pointer text-center shadow-md">
@@ -199,7 +196,7 @@ HTML_THANNY_20 = """
         <!-- Input de Envio de Mensagem -->
         <div class="pt-2 shrink-0">
             <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-3">
-                <input id="userInput" type="text" autocomplete="off" placeholder="Converse com sua estagiária genial..." class="flex-1 bg-zinc-900 border border-pink-500/40 focus:border-pink-500 focus:outline-none rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 shadow-inner">
+                <input id="userInput" type="text" autocomplete="off" placeholder="Converse com a Thanny..." class="flex-1 bg-zinc-900 border border-pink-500/40 focus:border-pink-500 focus:outline-none rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 shadow-inner">
                 <button type="submit" class="px-6 py-3 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-sm shadow-lg shadow-pink-500/30 transition active:scale-95 cursor-pointer">
                     Enviar ⚡
                 </button>
@@ -207,15 +204,15 @@ HTML_THANNY_20 = """
         </div>
     </main>
 
-    <!-- SCRIPT DE COMUNICAÇÃO ASSÍNCRONA BLINDADO -->
+    <!-- SCRIPT DE COMUNICAÇÃO BLINDADO -->
     <script>
         function adicionarMensagem(remetente, texto, ehUsuario = false) {
             const box = document.getElementById('chatBox');
             const div = document.createElement('div');
             div.className = flex items-start gap-3 ${ehUsuario ? 'flex-row-reverse' : ''};
-            
+                         
             const avatarBg = ehUsuario ? 'bg-purple-600' : 'bg-pink-500';
-            const avatarChar = ehUsuario ? '👑' : '💖';
+            const avatarChar = ehUsuario ? '👑' : '⚡';
             const bubbleBg = ehUsuario ? 'bg-[#1e1424] border-purple-500/40' : 'bg-[#180f1d] border-pink-500/40';
             const nomeCor = ehUsuario ? 'text-purple-300' : 'text-pink-400';
 
@@ -241,7 +238,7 @@ HTML_THANNY_20 = """
             .then(res => res.json())
             .then(data => {
                 if (data.resposta) {
-                    adicionarMensagem('Thanny 2.0 ❤️', data.resposta, false);
+                    adicionarMensagem('Thanny ❤️', data.resposta, false);
                 }
             })
             .catch(err => {
@@ -273,7 +270,7 @@ HTML_THANNY_20 = """
 
 @app.route('/')
 def home():
-    return render_template_string(HTML_THANNY_20, botoes=DATABASE_THANNY_20["botoes_interface"])
+    return render_template_string(HTML_THANNY, botoes=DATABASE_THANNY["botoes_interface"])
 
 @app.route('/api/chat', methods=['POST'])
 def chat():
